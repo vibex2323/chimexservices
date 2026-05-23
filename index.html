@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chimex Services — Cybercafe & Business Centre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Tenor+Sans&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0e0c;
+      --cream: #f5f0e8;
+      --gold: #3a68cc;
+      --gold-light: #d4b06a;
+      --gold-pale: #f0e4c3;
+      --warm-gray: #8a8070;
+      --dark: #1a1814;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --body: 'Libre Baskerville', serif;
+      --sans: 'Tenor Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 3.5rem;
+      background: rgba(245, 240, 232, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,147,58,0.2);
+      transition: padding 0.3s;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.6rem;
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 4rem 6rem 5rem;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 5.5vw, 5.8rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 1.8rem;
+      letter-spacing: -0.01em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--warm-gray);
+      max-width: 38ch;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 1rem 2.4rem;
+      background: var(--ink);
+      color: var(--cream);
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+
+    .btn-ghost {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: color 0.3s;
+    }
+
+    .btn-ghost span { font-size: 1.2em; }
+    .btn-ghost:hover { color: var(--gold); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--dark) 0%, #2a2318 60%, #3d3020 100%);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(184,147,58,0.4) 40px,
+          rgba(184,147,58,0.4) 41px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 40px,
+          rgba(184,147,58,0.4) 40px,
+          rgba(184,147,58,0.4) 41px
+        );
+    }
+
+    .hero-chime-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      animation: sway 6s ease-in-out infinite;
+    }
+
+    .chime-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .chime-bar {
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--gold-light) 100%);
+      border-radius: 2px;
+      animation: chimeGlow 2.5s ease-in-out infinite alternate;
+    }
+
+    .chime-bar:nth-child(1) { height: 120px; animation-delay: 0s; }
+    .chime-bar:nth-child(2) { height: 95px; animation-delay: 0.3s; }
+    .chime-bar:nth-child(3) { height: 140px; animation-delay: 0.6s; }
+    .chime-bar:nth-child(4) { height: 80px; animation-delay: 0.9s; }
+    .chime-bar:nth-child(5) { height: 115px; animation-delay: 1.2s; }
+    .chime-bar:nth-child(6) { height: 60px; animation-delay: 1.5s; }
+
+    .chimes-row {
+      display: flex;
+      gap: 1.6rem;
+      align-items: flex-start;
+    }
+
+    .chime-cap {
+      width: 180px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-light) 80%, transparent);
+      margin-bottom: 1rem;
+    }
+
+    .hero-brand-name {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.6);
+      margin-top: 2.5rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem;
+      right: 3rem;
+      width: 110px;
+      height: 110px;
+      border: 1px solid rgba(184,147,58,0.5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: rotateSlow 20s linear infinite;
+    }
+
+    .hero-badge-text {
+      font-family: var(--sans);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      line-height: 1.6;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--ink);
+      padding: 0.9rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker {
+      display: inline-block;
+      animation: ticker 25s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin: 0 2.5rem;
+    }
+
+    .ticker-dot {
+      color: var(--gold);
+      margin-right: 2.5rem;
+    }
+
+    /* ── STATS ── */
+    #stats {
+      background: var(--dark);
+      padding: 5rem 5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .stat-item {
+      padding: 2.5rem 3rem;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+
+    .stat-item:last-child { border-right: none; }
+    .stat-item.visible { opacity: 1; transform: none; }
+    .stat-item:nth-child(2) { transition-delay: 0.1s; }
+    .stat-item:nth-child(3) { transition-delay: 0.2s; }
+    .stat-item:nth-child(4) { transition-delay: 0.3s; }
+
+    .stat-number {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 8rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .section-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    h2 em { font-style: italic; color: var(--gold); }
+
+    .about-text p {
+      font-size: 0.97rem;
+      line-height: 1.9;
+      color: var(--warm-gray);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card {
+      background: var(--ink);
+      padding: 3.5rem;
+      position: relative;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 1rem; right: -1rem;
+      bottom: -1rem; left: 1rem;
+      border: 1px solid var(--gold);
+      z-index: -1;
+    }
+
+    .about-card-quote {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-card-attr {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--dark);
+      padding: 8rem 5rem;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .services-header h2 { color: var(--cream); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.03);
+      padding: 3rem 2.5rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s, transform 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .service-card.visible {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.6s, transform 0.6s, background 0.4s;
+    }
+
+    .service-card:nth-child(2).visible { transition-delay: 0.1s; }
+    .service-card:nth-child(3).visible { transition-delay: 0.2s; }
+    .service-card:nth-child(4).visible { transition-delay: 0.3s; }
+    .service-card:nth-child(5).visible { transition-delay: 0.4s; }
+    .service-card:nth-child(6).visible { transition-delay: 0.5s; }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 0;
+      background: linear-gradient(180deg, transparent, rgba(184,147,58,0.08));
+      transition: height 0.4s;
+    }
+
+    .service-card:hover { background: rgba(255,255,255,0.06); }
+    .service-card:hover::before { height: 100%; }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .service-num {
+      position: absolute;
+      top: 1.8rem; right: 2rem;
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+    }
+
+    .service-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      transition: gap 0.3s;
+    }
+
+    .service-link:hover { gap: 0.9rem; }
+
+    /* ── WHY US ── */
+    #why {
+      padding: 8rem 5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .why-list {
+      list-style: none;
+      margin-top: 2.5rem;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    .why-item.visible { opacity: 1; transform: none; }
+    .why-item:nth-child(2).visible { transition-delay: 0.1s; }
+    .why-item:nth-child(3).visible { transition-delay: 0.2s; }
+    .why-item:nth-child(4).visible { transition-delay: 0.3s; }
+    .why-item:nth-child(5).visible { transition-delay: 0.4s; }
+
+    .why-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      min-width: 2.5rem;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin-top: 0.2rem;
+    }
+
+    .why-content h4 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .why-content p {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--warm-gray);
+    }
+
+    .why-visual {
+      position: relative;
+    }
+
+    .why-accent {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--dark) 0%, #2a2318 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 4rem;
+      text-align: center;
+    }
+
+    .why-big-num {
+      font-family: var(--serif);
+      font-size: 7rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .why-big-label {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      background: var(--gold-pale);
+      padding: 8rem 5rem;
+    }
+
+    .test-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .test-card {
+      background: var(--cream);
+      padding: 2.5rem;
+      border-top: 3px solid var(--gold);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+
+    .test-card.visible { opacity: 1; transform: none; }
+    .test-card:nth-child(2).visible { transition-delay: 0.15s; }
+    .test-card:nth-child(3).visible { transition-delay: 0.3s; }
+
+    .test-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.1em;
+    }
+
+    .test-text {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .test-name {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+    }
+
+    .test-role {
+      font-family: var(--body);
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-top: 0.2rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--ink);
+      padding: 8rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-left h2 {
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-left p {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-detail-icon {
+      width: 2.2rem;
+      height: 2.2rem;
+      min-width: 2.2rem;
+      border: 1px solid rgba(184,147,58,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      margin-top: 0.15rem;
+    }
+
+    .contact-detail-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .contact-detail-label {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--cream);
+      padding: 0.9rem 1.2rem;
+      font-family: var(--body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-group select option { background: var(--dark); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-submit {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 1rem 2.4rem;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0906;
+      padding: 3rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-copy {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
+      50% { transform: translate(-50%, -50%) rotate(3deg); }
+    }
+
+    @keyframes chimeGlow {
+      from { opacity: 0.5; box-shadow: 0 0 8px rgba(184,147,58,0.3); }
+      to { opacity: 1; box-shadow: 0 0 20px rgba(184,147,58,0.7); }
+    }
+
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 8rem 2.5rem 4rem; }
+      .hero-right { height: 60vw; }
+      #stats { grid-template-columns: repeat(2,1fr); padding: 4rem 2.5rem; }
+      #about, #why, #contact { grid-template-columns: 1fr; padding: 5rem 2.5rem; gap: 3rem; }
+      .services-grid, .test-grid { grid-template-columns: 1fr; }
+      #services, #testimonials { padding: 5rem 2.5rem; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Chimex Services Enterprises<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Get Started</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Your Trusted Neighbourhood Business Centre</div>
+      <h1>Print, Scan,<br><em>Get It Done</em></h1>
+      <p class="hero-desc">
+        Chimex Services is your one-stop cybercafe and business centre. We handle printing, NIN registration, POS transfers, passport applications, photocopying, and more — fast, affordable, and reliable.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#services">See Our Services</a>
+        <a class="btn-ghost" href="#contact">Find Us <span>→</span></a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-pattern"></div>
+      <div class="hero-chime-icon">
+        <div class="chime-visual">
+          <div class="chime-cap"></div>
+          <div class="chimes-row">
+            <div class="chime-bar"></div>
+            <div class="chime-bar"></div>
+            <div class="chime-bar"></div>
+            <div class="chime-bar"></div>
+            <div class="chime-bar"></div>
+            <div class="chime-bar"></div>
+          </div>
+        </div>
+        <div class="hero-brand-name">Chimex Services</div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-text">Trusted<br>Enterprise<br>Partner</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item">Printing & Scanning</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">NIN Registration</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">POS & Money Transfer</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Passport Application</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Photocopy</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Lamination</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Internet Browsing</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Form Filing & Typing</span><span class="ticker-dot">◆</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Printing & Scanning</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">NIN Registration</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">POS & Money Transfer</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Passport Application</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Photocopy</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Lamination</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Internet Browsing</span><span class="ticker-dot">◆</span>
+      <span class="ticker-item">Form Filing & Typing</span><span class="ticker-dot">◆</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="stat-item">
+      <div class="stat-number">10+</div>
+      <div class="stat-label">Years in Business</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100+</div>
+      <div class="stat-label">Customers Daily</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">12+</div>
+      <div class="stat-label">Services Offered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">Fast</div>
+      <div class="stat-label">Same-Day Turnaround</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text">
+      <div class="section-eyebrow">About Us</div>
+      <h2>Your Neighbourhood <em>Business Centre</em></h2>
+      <p>
+        Chimex Services Enterprise Venture is a trusted local cybercafe serving our community for over a long time. Whether you need a document printed, a form filled, money sent, or a government registration done — we've got you covered.
+      </p>
+      <p>
+        We understand that life is busy and government processes can be stressful. That's why we bring everything under one roof, handled by friendly staff who know exactly what to do and get it done quickly.
+      </p>
+      <p>
+        From students to traders, job seekers to retirees — everyone is welcome. Walk in, get served, walk out satisfied.
+      </p>
+    </div>
+    <div class="about-visual">
+      <div class="about-card">
+        <div class="about-card-quote">"We started Chimex to make everyday services simple, fast, and accessible for everyone in our community — no stress, no long queues."</div>
+        <div class="about-card-attr">— Manager, Henry Chiemerie Gabriel</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header">
+      <div class="section-eyebrow" style="justify-content:center; color: var(--gold-light);">What We Offer</div>
+      <h2 style="color: var(--cream);">Our <em>Services</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <span class="service-icon">🖨️</span>
+        <div class="service-title">Printing & Scanning</div>
+        <p class="service-desc">Black & white and colour printing from USB, email, or your phone. We also scan documents to PDF or image and send them anywhere you need.</p>
+        <a class="service-link" href="#contact">Get It Done →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <span class="service-icon">📋</span>
+        <div class="service-title">Photocopy & Lamination</div>
+        <p class="service-desc">Fast photocopying of certificates, IDs, forms, and any documents. We also laminate ID cards, certificates, and important papers to keep them protected.</p>
+        <a class="service-link" href="#contact">Get It Done →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <span class="service-icon">🪪</span>
+        <div class="service-title">NIN Registration & Slip</div>
+        <p class="service-desc">We help you register your National Identification Number (NIN), print your NIN slip, and assist with NIN modification or linkage to your phone number.</p>
+        <a class="service-link" href="#contact">Get It Done →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <span class="service-icon">💳</span>
+        <div class="service-title">POS & Money Transfer</div>
+        <p class="service-desc">Withdraw cash, make deposits, buy airtime, pay bills, and send money via POS. Fast, secure transactions with instant receipts.</p>
+        <a class="service-link" href="#contact">Get It Done →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-num">05</span>
+        <span class="service-icon">🛂</span>
+        <div class="service-title">Passport Application</div>
+        <p class="service-desc">We assist with Nigerian passport applications, renewals, and data capture — form filling, online submission, and booking of NIS appointments.</p>
+        <a class="service-link" href="#contact">Get It Done →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-num">06</span>
+        <span class="service-icon">🌐</span>
+        <div class="service-title">Internet & Computer Use</div>
+        <p class="service-desc">Browse the internet, send emails, apply for jobs online, fill JAMB/WAEC forms, download files, and use Microsoft Office at our computer stations.</p>
+        <a class="service-link" href="#contact">Get It Done →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="why-text">
+      <div class="section-eyebrow">Why Choose Us</div>
+      <h2>The Chimex <em>Difference</em></h2>
+      <ul class="why-list">
+        <li class="why-item">
+          <div class="why-icon">✦</div>
+          <div class="why-content">
+            <h4>Fast & Efficient</h4>
+            <p>We respect your time. Most services are completed on the spot — no unnecessary waiting around or coming back tomorrow.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">✦</div>
+          <div class="why-content">
+            <h4>Affordable Pricing</h4>
+            <p>Fair, transparent pricing for every service. No hidden charges — what you see is what you pay.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">✦</div>
+          <div class="why-content">
+            <h4>A friendly industrious Personnel</h4>
+            <p>It is always fun when when you bring your works over at chimex enterprise. we offer friendly customer attention and always make everywhere lively.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">✦</div>
+          <div class="why-content">
+            <h4>Everything Under One Roof</h4>
+            <p>Print, register, transfer money, apply for a passport — no need to run around town. We handle it all here.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">✦</div>
+          <div class="why-content">
+            <h4>Trusted by the Community</h4>
+            <p>Serving our neighbourhood for over 10 years. Hundreds of satisfied customers come back to us because they know they can count on us.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <div class="why-accent">
+        <div class="why-big-num">10+</div>
+        <div class="why-big-label">Years Serving<br>Our Community</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="test-header">
+      <div class="section-eyebrow" style="justify-content:center;">Client Voices</div>
+      <h2>What Our <em>Clients</em> Say</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★ ★ ★ ★ ★</div>
+        <p class="test-text">"I came to register my NIN and they sorted everything out in less than 20 minutes. The staff were so patient and explained every step. I'll always come here!"</p>
+        <div class="test-name">Chisom Eze</div>
+        <div class="test-role">Student, nearby secondary school</div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★ ★ ★ ★ ★</div>
+        <p class="test-text">"Chimes helped me complete my passport application form and book my NIS appointment online. Honest people, very affordable. They didn't stress me at all."</p>
+        <div class="test-name">Emeka Okafor</div>
+        <div class="test-role">Trader, Onitsha Main Market</div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★ ★ ★ ★ ★</div>
+        <p class="test-text">"I use their POS almost every week to withdraw money and pay bills. Fast, reliable, and the charges are very fair. This place is a blessing to this community."</p>
+        <div class="test-name">Ngozi Adeyemi</div>
+        <div class="test-role">Local resident & regular customer</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-left">
+      <div class="section-eyebrow" style="color: var(--gold-light);">Find Us</div>
+      <h2>Come Visit <em>Us Today</em></h2>
+      <p>We're open every day to serve you. Walk in anytime — no appointment needed for most services. We're always happy to help.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Address</span>
+          No.xx Nteje street, Echemas filling Station<br>Abakaliki, Nigeria
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Phone</span>
+          +234 810 795 0888
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Email</span>
+          gabrielchiemeka@gmail.com
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🕐</div>
+        <div class="contact-detail-text">
+          <span class="contact-detail-label">Office Hours</span>
+          Monday – Saturday, 7:30 AM – 8:00 PM<br>Sunday-CLOSED
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your first name"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your last name"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="08012345678"/>
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="" disabled selected>Select a service</option>
+            <option>Printing / Scanning</option>
+            <option>Photocopy / Lamination</option>
+            <option>NIN Registration / Slip</option>
+            <option>POS / Money Transfer</option>
+            <option>Passport Application / Renewal</option>
+            <option>Internet / Computer Use</option>
+            <option>Form Filling / Typing</option>
+            <option>Other / General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Any extra details about what you need…"></textarea>
+        </div>
+        <button class="btn-submit">Send Enquiry →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Chimex<span>.</span> Services Enterprise Venture</div>
+    <div class="footer-copy">© 2026 Chimex Services Enterprise Venture. All rights reserved.</div>
+    <ul class="footer-links">
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) el.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.stat-item, .service-card, .why-item, .test-card').forEach(el => observer.observe(el));
+
+    // Smooth nav shrink on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.style.padding = window.scrollY > 60 ? '1rem 3.5rem' : '1.4rem 3.5rem';
+    });
+
+    // Form submit
+    document.querySelector('.btn-submit').addEventListener('click', function() {
+      const btn = this;
+      btn.textContent = 'Enquiry Sent ✓';
+      btn.style.background = '#4a7c59';
+      setTimeout(() => {
+        btn.textContent = 'Send Enquiry →';
+        btn.style.background = '';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
